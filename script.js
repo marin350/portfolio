@@ -1,203 +1,482 @@
+// const work = [
+//   {
+//     id: "1",
+//     title: "Clay",
+//     img: ["imgs/1a.gif", "imgs/1b.png", "imgs/1c.png", "imgs/1d.png"]
+//   },
+//   {
+//     id: "2",
+//     title: "Whitney Museum of American Art",
+//     img: ["imgs/2a.png", "imgs/2b.png", "imgs/2c.png", "imgs/2d.gif"]
+//   },
+//   {
+//     id: "3",
+//     title: "Handlooms as Heirlooms (BFA Thesis)",
+//     img: ["imgs/3a.png", "imgs/3b.png", "imgs/3c.png", "imgs/3d.png", "imgs/3e.png", "imgs/3f.png", "imgs/3g.mp4", "imgs/3h.mp4"]
+//   },
+//   {
+//     id: "4",
+//     title: "The Juggernaut",
+//     img: ["imgs/4a.jpg", "imgs/4b.JPG", "imgs/4c.JPG", "imgs/4d.JPG", "imgs/4e.gif", "imgs/4f.gif", "imgs/4g.mp4","imgs/4i.JPG", "imgs/4h.JPG"]
+//   },
+//   {
+//     id: "5",
+//     title: "Quill Typeface Design + Specimen",
+//     img: ["imgs/5a.png", "imgs/5b.png", "imgs/5c.gif"]
+//   },
+//   {
+//     id: "6",
+//     title: "A_Guide_To_Morse_Code",
+//     img: ["imgs/6a.gif", "imgs/6b.png", "imgs/6c.png", "imgs/6d.png", "imgs/6e.png", "imgs/6f.png", "imgs/6g.png", "imgs/6h.png", "imgs/6i.png", "imgs/6j.png", "imgs/6k.png"]
+//   },
+//   {
+//     id: "7",
+//     title: "Poster Work",
+//     img: ["imgs/7a.png", "imgs/7b.png", "imgs/7c.png", "imgs/7d.png", "imgs/7e.jpg"]
+//   },
+//   {
+//     id: "8",
+//     title: "Printmaking + Artists' Books",
+//     img: ["imgs/8a.png", "imgs/8b.png", "imgs/8c.png", "imgs/8d.JPG", "imgs/8d.png", "imgs/8e.mp4", "imgs/8f.png", "imgs/8j.png", "imgs/8k.png"]
+//   }
+// ];
+
+
+
+
 const work = [
   {
-    "id": "1",
-    "title": "Whitney Museum of American Art",
-    "img": ["imgs/1a.png", "imgs/1b.png", "imgs/1d.png", "imgs/1c.gif"],
-    "description" : "Work created during summer internship at the Whitney Museum of American Art."
+    id: "1",
+    title: "Clay",
+    img: [
+      { src: "imgs/1a.gif" ,
+        links: [
+          { label: "Visit earthen.clay.com.", url: "https://earthen.clay.com/" }
+        ]
+      },
+      { src: "imgs/1b.png" },
+      { src: "imgs/1c.png" },
+      { src: "imgs/1d.png" }
+    ]
   },
   {
-    "id": "2",
-    "title": "The Juggernaut",
-    "img": ["imgs/2a.jpg", "imgs/2b.JPG", "imgs/2c.JPG", "imgs/2d.JPG", "imgs/2e.gif", "imgs/2f.gif", "imgs/2r.JPG", "imgs/2p.JPG", "imgs/2k.mp4"],
-    "description": "Visual Identity for the Juggernaut Summit + Merchandise Collection. Summit images by Krista Schlueter"
+    id: "2",
+    title: "Whitney Museum of American Art",
+    img: [
+      { src: "imgs/2a.png" },
+      { src: "imgs/2b.png" },
+      { src: "imgs/2c.png" },
+      { src: "imgs/2d.gif" }
+    ]
   },
   {
-    "id": "10",
-    "title": "Parallels and Patterns",
-    "img": ["imgs/10c.jpg", "imgs/10b.jpg", "imgs/10a.mp4", "imgs/10d.jpg"],
-    "description": "Reflecing on multi-generational family photos, Indian artworks and what patterns are present within them."
+    id: "3",
+    title: "Handlooms as Heirlooms (BFA Thesis)",
+    img: [
+      { src: "imgs/3a.png",
+      links: [
+        { label: "Visit site.", url: "https://marin350.github.io/handlooms_as_heirlooms/" }
+            ]
+          },
+      { src: "imgs/3b.png"},
+      { src: "imgs/3c.png"},
+      { src: "imgs/3d.png"},
+      { src: "imgs/3e.png"},
+      { src: "imgs/3f.png"},
+      { src: "imgs/3g.mp4"},
+    ]
   },
   {
-      "id": "3",
-      "title": "Quill Typeface",
-      "img": ["imgs/3a.png", "imgs/3b.png", "imgs/3c.png", "imgs/3d.gif", "imgs/3e.mp4"],
-      "description": "Typeface + Specimen inspired by woodcut type and German playing cards."
-    },
-    {
-      "id": "4",
-      "title": "A_Guide_To_Morse_Code",
-      "img": ["imgs/4a.png", "imgs/4b.png", "imgs/4c.png", "imgs/4d.png", "imgs/4e.png", "imgs/4f.png", "imgs/4g.png", "imgs/4h.png", "imgs/4i.png", "imgs/4j.png", "imgs/4k.png", "imgs/4l.png", "imgs/4m.png", "imgs/4n.png", "imgs/4o.png"],
-      "description": "Pocket-sized coptic stitched guide to understanding and communicating in Morse Code."
-    },
-    {
-      "id": "6",
-      "title": "Book Covers",
-      "img": ["imgs/6s.png", "imgs/6t.png", "imgs/6n.png", "imgs/6o.png", "imgs/6m.png"],
-      "description": "Re-designed and original book covers."
-    },
-    {
-      "id": "5",
-      "title": "Poster Designs",
-      "img": ["imgs/5a.png", "imgs/11.png", "imgs/10.png", "imgs/6a.jpg"],
-      "description": "Posters created for songs, musicians, and art."
-    },
-    {
-      "id": "7",
-      "title": "Handlooms as Heirloom",
-      "img": ["imgs/7a.png", "imgs/7c.png", "imgs/7d.mp4", "imgs/7h.png",  "imgs/7i.png",  "imgs/7g.png",  "imgs/7b.png",  "imgs/7e.mp4"],
-      "description": "Parsons Communication Design BFA Thesis. <a href='https://marin350.github.io/handlooms_as_heirlooms/' target='_blank'>Visit site →</a>" 
-    },
-    {
-      "id": "8",
-      "title": "Timepiece Archive",
-      "img": ["imgs/8a.mp4"],
-      "description": "Website designed as an archive/collection of personal watches. <a href='https://marin350.github.io/timepiece-archive/' target='_blank'>Visit site →</a>"
-    },
-    {
-      "id": "9",
-      "title": "Printmaking + Artists' Books",
-      "img": ["imgs/9o.JPG","imgs/9l.png", "imgs/9m.png", "imgs/9n.png", "imgs/9d.png", "imgs/9e.png", "imgs/9g.mp4","imgs/9f.png","imgs/9h.png","imgs/9i.png", "imgs/9j.png"],
-      "description": "Assorted works including relief printmaking, mixed-media collographs, letterpress and hand-made books."
-    }
+    id: "4",
+    title: "The Juggernaut",
+    img: [
+      { src: "imgs/4a.jpg" },
+      { src: "imgs/4b.JPG" },
+      { src: "imgs/4c.JPG" },
+      { src: "imgs/4d.JPG" },
+      { src: "imgs/4e.gif" },
+      { src: "imgs/4f.gif" },
+      { src: "imgs/4g.mp4" },
+      { src: "imgs/4i.JPG" },
+      { src: "imgs/4h.JPG" }
+    ]
+  },
+  {
+    id: "5",
+    title: "Quill Typeface Design + Specimen",
+    img: [
+      { src: "imgs/5a.png" ,
+        description: "Typeface inspired by German woodcut type and a set of playing cards designed as a type specimen.",
+      },
+      { src: "imgs/5b.png" },
+      { src: "imgs/5c.gif" }
+    ]
+  },
+  {
+    id: "6",
+    title: "A_Guide_To_Morse_Code",
+    img: [
+      { src: "imgs/6a.gif" ,
+        description: "Coptic-bound book about understanding and learning Morse Code.",
+      },
+      { src: "imgs/6c.png" },
+      { src: "imgs/6d.png" },
+      { src: "imgs/6e.png" },
+      { src: "imgs/6f.png" },
+      { src: "imgs/6g.png" },
+      { src: "imgs/6h.png" },
+      { src: "imgs/6i.png" },
+      { src: "imgs/6j.png" },
+      { src: "imgs/6k.png" }
+    ]
+  },
+  {
+    id: "7",
+    title: "Poster Work",
+    img: [
+      { src: "imgs/7a.png" },
+      { src: "imgs/7b.png" },
+      { src: "imgs/7c.png" },
+      { src: "imgs/7d.png" },
+      { src: "imgs/7e.jpg" }
+    ]
+  },
+  {
+    id: "8",
+    title: "Printmaking + Artists' Books",
+    img: [
+      { src: "imgs/8a.png",
+        description: "Viscosity printing down on an ethching press inspired the works of master printmaker Krishna Reddy"
+       },
+      { src: "imgs/8b.png" },
+      { src: "imgs/8c.png" ,
+        description: "Mixed media print using photo lithography and monoprinting, exploring Indian weaving patterns"
+      },
+      { src: "imgs/8d.JPG" ,
+        description: "Collograph and letterpress print"
+      },
+      { src: "imgs/8d.png" ,
+        description: "Viscosity printing down on an ethching press inspired the works of master printmaker Krishna Reddy while also exploring Indian weaving patterns"
+      },
+      { src: "imgs/8e.mp4" },
+      { src: "imgs/8f.png",
+        description: "Woodcut print"
+       },
+      { src: "imgs/8j.png" ,
+        description: "Woodcut print"
+      },
+      { src: "imgs/8k.png",
+        description: "Mixed media print using photo lithography and monoprinting, exploring Indian weaving patterns"
+       }
+    ]
+  }
 ];
 
 
-let currentImgIndex = 0;
+
+// ELEMENTS
+const slideCaption = document.querySelector("#slide-caption");
+const workItems = document.querySelectorAll(".work-item");
+const imageSection = document.querySelector(".image-section");
+const projectImage = document.querySelector("#project-image");
+const projectVideo = document.querySelector("#project-video");
+const workLink = document.querySelector(".work a");
+
+
+// STATE
+let slideTransitionId = 0;
 let currentProject = null;
-const imageDisplay = document.getElementById('image-display');
-const workItems = document.querySelectorAll('.work');
+let currentSlide = 0;
+let animationIndex = 0;
+let animationTimer = null;
+let landingAnimationId = 0;
 
-function updateCursorForImageCount() {
-if (!currentProject) return;
-if (currentProject.img.length === 1) {
-  imageDisplay.classList.add('one-image');
-} else {
-  imageDisplay.classList.remove('one-image');
-}
-}
 
-function showImage(direction = 'right') {
-if (!currentProject) return;
+// LANDING ANIMATION
+// LANDING ANIMATION
+const landingImages = [
+  "imgs/ani-1.png",
+  "imgs/ani-2.png",
+  "imgs/ani-3.png"
+];
 
-const images = currentProject.img;
-const currentFile = images[currentImgIndex];
-const isVideo = /\.(mp4|webm|mov)$/i.test(currentFile);
+function stopLandingAnimation() {
+  // Invalidate any previously scheduled animation callbacks
+  landingAnimationId++;
 
-let newMedia;
-
-if (isVideo) {
-  newMedia = document.createElement('video');
-
-  newMedia.src = currentFile;
-  newMedia.autoplay = true;
-  newMedia.loop = true;
-  newMedia.muted = true;
-  newMedia.playsInline = true;
-
-} else {
-  newMedia = document.createElement('img');
-  newMedia.src = currentFile;
+  clearInterval(animationTimer);
+  animationTimer = null;
 }
 
-newMedia.classList.add('slide-item');
+function startLandingAnimation() {
 
+  stopLandingAnimation();
 
-// Add new media to display
-imageDisplay.appendChild(newMedia);
+  currentProject = null;
 
-// Animate new media in
-newMedia.classList.add(direction === 'right' ? 'slide-in-right' : 'slide-in-left');
-requestAnimationFrame(() => {
-  newMedia.classList.remove(direction === 'right' ? 'slide-in-right' : 'slide-in-left');
-  newMedia.classList.add('active');
-});
+  // Clear captions
+  slideCaption.innerHTML = "";
+  slideCaption.style.display = "none";
 
-// Animate out previous media
-const prevMedia = imageDisplay.querySelectorAll('.slide-item.active');
-prevMedia.forEach(el => {
-  if (el !== newMedia) {
-    el.classList.remove('active');
-    el.classList.add(direction === 'right' ? 'slide-out-left' : 'slide-out-right');
-    el.addEventListener('transitionend', () => el.remove());
-  }
-});
+  // Stop any playing video
+  projectVideo.pause();
+  projectVideo.removeAttribute("src");
+  projectVideo.load();
+  projectVideo.style.display = "none";
 
-// Info bar
-let infoBar = imageDisplay.querySelector('.image-info-bar');
-if (!infoBar) {
-  infoBar = document.createElement('div');
-  infoBar.classList.add('image-info-bar');
-  imageDisplay.appendChild(infoBar);
+  // Reset landing animation
+  projectImage.style.display = "block";
+  animationIndex = 0;
+  projectImage.src = landingImages[animationIndex];
+
+  // Give this animation run its own ID
+  const thisAnimationId = landingAnimationId;
+
+  animationTimer = setInterval(() => {
+
+      // Ignore callbacks belonging to an older animation
+      if (
+          thisAnimationId !== landingAnimationId ||
+          currentProject !== null
+      ) {
+          return;
+      }
+
+      animationIndex = (animationIndex + 1) % landingImages.length;
+      projectImage.src = landingImages[animationIndex];
+
+  }, 1000);
 }
-infoBar.innerHTML = `
-  <div class="image-description">${currentProject.description}</div>
-  <div class="image-counter">${currentImgIndex + 1} / ${images.length}</div>
-`;
 
-updateCursorForImageCount();
-}
 
+// CLICKING A PROJECT
+// CLICKING A PROJECT
 workItems.forEach(item => {
-item.addEventListener('click', () => {
-  const id = item.getAttribute('data-id');
-  const project = work.find(w => w.id === id);
-  if (project) {
-    currentProject = project;
-    currentImgIndex = 0;
 
-    const oldSlides = imageDisplay.querySelectorAll('.slide-item, img'); 
-    oldSlides.forEach(el => el.remove());
+  item.addEventListener("click", () => {
 
-    showImage('right');
+      // Invalidate and stop the landing animation immediately
+      stopLandingAnimation();
 
-    workItems.forEach(w => w.classList.remove('work-und'));
-    item.classList.add('work-und');
+      const projectId = item.dataset.id;
+      const selectedProject = work.find(project => project.id === projectId);
+
+      if (!selectedProject) return;
+
+      currentProject = selectedProject;
+      currentSlide = 0;
+
+      workItems.forEach(workItem => {
+          workItem.classList.remove("active");
+      });
+
+      item.classList.add("active");
+
+      showSlide();
+
+  });
+
+});
+
+
+// DISPLAY IMAGE / VIDEO
+// DISPLAY IMAGE / VIDEO
+function showSlide() {
+
+  const media = currentProject.img[currentSlide];
+  const isVideo = media.src.toLowerCase().endsWith(".mp4");
+
+  const thisTransition = ++slideTransitionId;
+
+  // Clear previous caption
+  slideCaption.style.display = "none";
+  slideCaption.innerHTML = "";
+
+  if (isVideo) {
+
+      projectImage.classList.remove("fade-out");
+      projectImage.style.display = "none";
+
+      projectVideo.pause();
+      projectVideo.removeAttribute("src");
+      projectVideo.load();
+
+      projectVideo.style.opacity = "0";
+      projectVideo.style.display = "block";
+      projectVideo.src = media.src;
+      projectVideo.load();
+
+      projectVideo.oncanplay = () => {
+          if (thisTransition !== slideTransitionId) return;
+
+          projectVideo.play().catch(() => {});
+          requestAnimationFrame(() => {
+              projectVideo.style.opacity = "1";
+          });
+      };
+
+  } else {
+
+      projectVideo.pause();
+      projectVideo.removeAttribute("src");
+      projectVideo.oncanplay = null;
+      projectVideo.load();
+      projectVideo.style.display = "none";
+
+      const preloadImage = new Image();
+
+      preloadImage.onload = () => {
+
+          if (thisTransition !== slideTransitionId) return;
+
+          // Fade out current image
+          projectImage.classList.add("fade-out");
+
+          setTimeout(() => {
+
+              if (thisTransition !== slideTransitionId) return;
+
+              // Swap image after fade-out
+              projectImage.src = media.src;
+              projectImage.style.display = "block";
+
+              requestAnimationFrame(() => {
+                  if (thisTransition !== slideTransitionId) return;
+
+                  projectImage.classList.remove("fade-out");
+              });
+
+          }, 350);
+      };
+
+      preloadImage.src = media.src;
   }
+
+  // Build new caption
+  if (media.description || media.links?.length) {
+
+      if (media.description) {
+          const description = document.createElement("div");
+          description.textContent = media.description;
+          slideCaption.appendChild(description);
+      }
+
+      if (media.links?.length) {
+          media.links.forEach(link => {
+              const a = document.createElement("a");
+              a.textContent = link.label;
+              a.href = link.url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              slideCaption.appendChild(a);
+          });
+      }
+
+      slideCaption.style.display = "flex";
+  }
+}
+
+slideCaption.addEventListener("click", (e) => {
+  e.stopPropagation();
 });
+
+// NEXT SLIDE
+function nextSlide() {
+
+    if (!currentProject) return;
+
+    currentSlide++;
+
+    if (currentSlide >= currentProject.img.length) {
+        currentSlide = 0;
+    }
+
+    showSlide();
+}
+
+
+// PREVIOUS SLIDE
+function prevSlide() {
+
+    if (!currentProject) return;
+
+    currentSlide--;
+
+    if (currentSlide < 0) {
+        currentSlide = currentProject.img.length - 1;
+    }
+
+    showSlide();
+}
+
+
+// CUSTOM CURSORS
+imageSection.addEventListener("mousemove", (e) => {
+
+  // Normal cursor on landing animation
+  if (!currentProject) {
+      imageSection.classList.remove("cursor-left", "cursor-right");
+      return;
+  }
+
+  const bounds = imageSection.getBoundingClientRect();
+  const mouseX = e.clientX - bounds.left;
+
+  if (mouseX < bounds.width / 2) {
+
+      imageSection.classList.add("cursor-left");
+      imageSection.classList.remove("cursor-right");
+
+  } else {
+
+      imageSection.classList.add("cursor-right");
+      imageSection.classList.remove("cursor-left");
+
+  }
+
 });
 
 
+// RESET CURSOR
+imageSection.addEventListener("mouseleave", () => {
+  imageSection.classList.remove("cursor-left", "cursor-right");
+});
 
-imageDisplay.onclick = (e) => {
-if (!currentProject) return;
 
-if (currentProject.img.length === 1) return;
+// CLICK LEFT / RIGHT TO NAVIGATE
+imageSection.addEventListener("click", (e) => {
 
-const bounds = imageDisplay.getBoundingClientRect();
-const clickX = e.clientX - bounds.left;
-const middle = bounds.width / 2;
+    if (!currentProject) return;
 
-let direction;
-if (clickX > middle) {
-  direction = 'right';
-  currentImgIndex = (currentImgIndex + 1) % currentProject.img.length;
-} else {
-  direction = 'left';
-  currentImgIndex = (currentImgIndex - 1 + currentProject.img.length) % currentProject.img.length;
+    const bounds = imageSection.getBoundingClientRect();
+    const mouseX = e.clientX - bounds.left;
+
+    if (mouseX < bounds.width / 2) {
+        prevSlide();
+    } else {
+        nextSlide();
+    }
+
+});
+
+
+// CLICK WORK TO RETURN TO LANDING STATE
+if (workLink) {
+
+    workLink.addEventListener("click", (e) => {
+
+        e.preventDefault();
+
+        workItems.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        startLandingAnimation();
+
+    });
 
 }
 
-showImage(direction);
-};
 
-imageDisplay.addEventListener('mousemove', (e) => {
-if (!currentProject || currentProject.img.length === 1) {
-  imageDisplay.style.cursor = 'url("imgs/circle-cursor.png"), auto';
-  return;
-}
-
-const bounds = imageDisplay.getBoundingClientRect();
-const mouseX = e.clientX - bounds.left;
-const middle = bounds.width / 2;
-
-if (mouseX > middle) {
-  imageDisplay.style.cursor = 'url("imgs/right-arrow.png"), auto';
-} else {
-  imageDisplay.style.cursor = 'url("imgs/left-arrow.png"), auto';
-}
-});
-
-imageDisplay.addEventListener('mouseleave', () => {
-// Reset cursor when leaving the image display
-imageDisplay.style.cursor = 'url("imgs/circle-cursor.png"), auto';
-});
+// START WEBSITE IN LANDING STATE
+startLandingAnimation();
