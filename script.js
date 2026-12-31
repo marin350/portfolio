@@ -192,6 +192,61 @@ let animationTimer = null;
 let landingAnimationId = 0;
 
 
+// IMAGE PRELOADING
+const imageCache = new Map();
+
+function preloadImage(src) {
+
+    // Don't download the same image twice
+    if (imageCache.has(src)) {
+        return imageCache.get(src);
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const img = new Image();
+
+        img.onload = () => resolve(img);
+
+        img.onerror = () => {
+            imageCache.delete(src);
+            reject(new Error(`Could not load ${src}`));
+        };
+
+        img.src = src;
+
+    });
+
+    imageCache.set(src, promise);
+
+    return promise;
+}
+
+
+// Preload the slides immediately before and after
+// the currently displayed slide
+function preloadAdjacentSlides() {
+
+    if (!currentProject) return;
+
+    const total = currentProject.img.length;
+
+    const next = (currentSlide + 1) % total;
+    const previous = (currentSlide - 1 + total) % total;
+
+    [next, previous].forEach(index => {
+
+        const media = currentProject.img[index];
+
+        // Don't preload videos as images
+        if (!media.src.toLowerCase().endsWith(".mp4")) {
+            preloadImage(media.src).catch(() => {});
+        }
+
+    });
+}
+
+
 // LANDING ANIMATION
 // LANDING ANIMATION
 const landingImages = [
@@ -281,6 +336,7 @@ workItems.forEach(item => {
 
 // DISPLAY IMAGE / VIDEO
 // DISPLAY IMAGE / VIDEO
+
 function showSlide() {
 
   const media = currentProject.img[currentSlide];
@@ -291,6 +347,9 @@ function showSlide() {
   // Clear previous caption
   slideCaption.style.display = "none";
   slideCaption.innerHTML = "";
+
+  // Preload neighboring slides in the background
+  preloadAdjacentSlides();
 
   if (isVideo) {
 
@@ -307,12 +366,15 @@ function showSlide() {
       projectVideo.load();
 
       projectVideo.oncanplay = () => {
+
           if (thisTransition !== slideTransitionId) return;
 
           projectVideo.play().catch(() => {});
+
           requestAnimationFrame(() => {
               projectVideo.style.opacity = "1";
           });
+
       };
 
   } else {
@@ -323,9 +385,8 @@ function showSlide() {
       projectVideo.load();
       projectVideo.style.display = "none";
 
-      const preloadImage = new Image();
-
-      preloadImage.onload = () => {
+      // Use the cached image instead of downloading again
+      preloadImage(media.src).then(() => {
 
           if (thisTransition !== slideTransitionId) return;
 
@@ -336,45 +397,60 @@ function showSlide() {
 
               if (thisTransition !== slideTransitionId) return;
 
-              // Swap image after fade-out
               projectImage.src = media.src;
               projectImage.style.display = "block";
 
               requestAnimationFrame(() => {
-                  if (thisTransition !== slideTransitionId) return;
-
                   projectImage.classList.remove("fade-out");
               });
 
-          }, 350);
-      };
+          }, 150);
 
-      preloadImage.src = media.src;
+      }).catch(() => {
+          console.error("Image failed to load:", media.src);
+      });
+
   }
 
   // Build new caption
-  if (media.description || media.links?.length) {
+  
+slideCaption.classList.remove("visible");
+slideCaption.innerHTML = "";
+slideCaption.style.display = "none";
 
-      if (media.description) {
-          const description = document.createElement("div");
-          description.textContent = media.description;
-          slideCaption.appendChild(description);
-      }
+if (media.description || media.links?.length) {
 
-      if (media.links?.length) {
-          media.links.forEach(link => {
-              const a = document.createElement("a");
-              a.textContent = link.label;
-              a.href = link.url;
-              a.target = "_blank";
-              a.rel = "noopener noreferrer";
-              slideCaption.appendChild(a);
-          });
-      }
+    if (media.description) {
+        const description = document.createElement("div");
+        description.textContent = media.description;
+        slideCaption.appendChild(description);
+    }
 
-      slideCaption.style.display = "flex";
-  }
+    if (media.links?.length) {
+
+        media.links.forEach(link => {
+
+            const a = document.createElement("a");
+            a.textContent = link.label;
+            a.href = link.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+
+            slideCaption.appendChild(a);
+
+        });
+
+    }
+
+    slideCaption.style.display = "flex";
+
+    requestAnimationFrame(() => {
+        slideCaption.classList.add("visible");
+    });
 }
+
+}
+
 
 slideCaption.addEventListener("click", (e) => {
   e.stopPropagation();
